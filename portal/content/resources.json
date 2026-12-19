@@ -1,1 +1,58 @@
-[]
+[
+  {
+    "id": "w1-ref-setup",
+    "weekIds": ["week-01"],
+    "url": "https://create.roblox.com/docs/studio/setup",
+    "title": "Set up Roblox Studio",
+    "category": "Studio",
+    "description": "Check computer requirements and install Studio before class."
+  },
+  {
+    "id": "w1-ref-scripts",
+    "weekIds": ["week-01"],
+    "url": "https://create.roblox.com/docs/tutorials/fundamentals/coding-1/create-a-script",
+    "title": "Your first print call",
+    "category": "Studio",
+    "description": "Follow a short Script example. Find print and compare the message with your own."
+  },
+  {
+    "id": "w1-ref-output",
+    "weekIds": ["week-01"],
+    "url": "https://create.roblox.com/docs/studio/output",
+    "title": "Debug with Output",
+    "category": "Debugging",
+    "description": "Find errors and printed messages. Check filters when a line seems missing."
+  },
+  {
+    "id": "w1-ref-variables",
+    "weekIds": ["week-01"],
+    "url": "https://create.roblox.com/docs/luau/variables",
+    "title": "Variables and values",
+    "category": "Luau",
+    "description": "Start with local variables and assignment. Trace a value as it changes."
+  },
+  {
+    "id": "w1-ref-operators",
+    "weekIds": ["week-01"],
+    "url": "https://create.roblox.com/docs/luau/operators",
+    "title": "Luau operator guide",
+    "category": "Luau",
+    "description": "Look up arithmetic, comparison and logical symbols. Try the equality examples."
+  },
+  {
+    "id": "w1-ref-testing",
+    "weekIds": ["week-01"],
+    "url": "https://create.roblox.com/docs/studio/testing-modes",
+    "title": "Test with an avatar",
+    "category": "Studio",
+    "description": "Compare Test and Stop. Use these controls for each coin test."
+  },
+  {
+    "id": "w1-ref-touch",
+    "weekIds": ["week-01"],
+    "url": "https://create.roblox.com/docs/reference/engine/classes/BasePart#Touched",
+    "title": "BasePart · Touched",
+    "category": "Studio",
+    "description": "Optional reference. Read the Touched event description and find CanTouch for the coin."
+  }
+]

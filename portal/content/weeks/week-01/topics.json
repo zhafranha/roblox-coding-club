@@ -1,0 +1,604 @@
+[
+  {
+    "id": "w1-games",
+    "title": "How Games Work",
+    "objectives": ["Trace one player action from input to visible feedback."],
+    "order": 1,
+    "weekId": "week-01",
+    "body": "games.mdx",
+    "resourceIds": ["w1-ref-scripts"],
+    "activities": [
+      {
+        "id": "w1-game-loop",
+        "type": "quiz",
+        "config": {
+          "prompt": "A checkpoint remembers where to restart and flashes green. Which part is feedback?",
+          "choices": ["Detecting contact", "The green flash", "The stored position"],
+          "correctIndex": 1,
+          "explanation": "The flash tells the player the checkpoint worked. The saved position is state.",
+          "incorrect": "Look for the signal the player can see after the rule runs."
+        },
+        "completion": "automatic"
+      }
+    ],
+    "requiredActivityIds": ["w1-game-loop"]
+  },
+  {
+    "id": "w1-thinking",
+    "title": "Computational Thinking",
+    "objectives": ["Turn a one-time reward into ordered instructions."],
+    "order": 2,
+    "weekId": "week-01",
+    "body": "thinking.mdx",
+    "resourceIds": ["w1-ref-scripts"],
+    "activities": [
+      {
+        "id": "w1-chest",
+        "type": "sequencing",
+        "config": {
+          "prompt": "Arrange the first successful opening of a closed chest.",
+          "steps": [
+            "Give the reward",
+            "Detect the interaction",
+            "Mark the chest as opened",
+            "Check whether it is already open",
+            "Show feedback"
+          ],
+          "order": [1, 3, 0, 2, 4],
+          "hint": "What triggers the check? Giving the reward too early can pay twice.",
+          "explanation": "Check before giving. On a later touch, stop at the open check and give nothing. Forgetting to record the change defeats the rule."
+        },
+        "completion": "automatic"
+      }
+    ],
+    "requiredActivityIds": ["w1-chest"]
+  },
+  {
+    "id": "w1-studio",
+    "title": "Roblox Studio Fundamentals",
+    "objectives": ["Find an object, its settings and its Script."],
+    "order": 3,
+    "weekId": "week-01",
+    "body": "studio.mdx",
+    "resourceIds": ["w1-ref-setup", "w1-ref-output"],
+    "activities": [
+      {
+        "id": "w1-placement",
+        "type": "quiz",
+        "config": {
+          "prompt": "Where can you check whether Script is inside Part?",
+          "choices": ["Output", "Explorer", "Properties"],
+          "correctIndex": 1,
+          "explanation": "Expand Part in Explorer. Script should appear one level deeper.",
+          "incorrect": "Properties edits settings and Output shows messages. Look for the object tree."
+        },
+        "completion": "automatic"
+      }
+    ],
+    "requiredActivityIds": ["w1-placement"]
+  },
+  {
+    "id": "w1-first-script",
+    "title": "Your First Script",
+    "objectives": ["Predict two messages and check their order in Output."],
+    "order": 4,
+    "weekId": "week-01",
+    "body": "first-script.mdx",
+    "resourceIds": ["w1-ref-scripts", "w1-ref-output"],
+    "activities": [
+      {
+        "id": "w1-hello",
+        "type": "studio",
+        "config": {
+          "instructions": "Test a greeting in Output.",
+          "guide": {
+            "objective": "Change a message and predict which line appears first.",
+            "objects": ["A Part in Workspace with a Script inside it."],
+            "steps": ["Open Script. Replace the default contents with this line."],
+            "hierarchy": "Workspace\n  Part\n    Script",
+            "code": "print(\"Hello, Roblox!\")",
+            "expected": "Look for Hello, Roblox! in Output.",
+            "testing": [
+              "Start a playtest, read Output and stop.",
+              "Change the greeting, then add print(\"Ready\") on a new line. Predict the order and test again. The new greeting should appear before Ready."
+            ],
+            "mistakes": [
+              "Check both quotes, the closing parenthesis and lowercase print. Clear any Output filters hiding messages."
+            ],
+            "checklist": [
+              {
+                "id": "w1-hello-1",
+                "label": "I found the greeting in Output."
+              },
+              {
+                "id": "w1-hello-2",
+                "label": "I compared my prediction with both lines."
+              }
+            ]
+          }
+        },
+        "completion": "manual"
+      }
+    ],
+    "requiredActivityIds": ["w1-hello"]
+  },
+  {
+    "id": "w1-variables",
+    "title": "Variables and Data Types",
+    "objectives": ["Choose a type for a name, quantity or yes/no state."],
+    "order": 5,
+    "weekId": "week-01",
+    "body": "variables.mdx",
+    "resourceIds": ["w1-ref-variables"],
+    "activities": [
+      {
+        "id": "w1-types",
+        "type": "multiple",
+        "config": {
+          "prompt": "Name the type of each value aloud. Select only numbers.",
+          "choices": ["25", "\"Level Complete\"", "false", "\"100\"", "3.5"],
+          "correctIndices": [0, 4],
+          "explanation": "25 and 3.5 are numbers. Both quoted values are strings, even \"100\". false is a boolean.",
+          "incorrect": "Digits inside quotes form text. A decimal point can be part of a number."
+        },
+        "completion": "automatic"
+      },
+      {
+        "id": "w1-plus-five",
+        "type": "prediction",
+        "config": {
+          "source": "local coins = 10\ncoins = coins + 5\nprint(coins)",
+          "expected": "15",
+          "explanation": "10 + 5 gives 15. Only the last line prints.",
+          "hint": "Start at 10. Which value replaces it before print?"
+        },
+        "completion": "automatic"
+      }
+    ],
+    "requiredActivityIds": ["w1-types", "w1-plus-five"]
+  },
+  {
+    "id": "w1-conditions",
+    "title": "Operators and Conditions",
+    "objectives": [
+      "Use +, -, * and / to calculate a coin balance and split it evenly.",
+      "Predict whether a comparison returns true or false.",
+      "Evaluate boolean expressions with and, or and not.",
+      "Decide which message a shop displays at the exact price."
+    ],
+    "order": 6,
+    "weekId": "week-01",
+    "body": "conditions.mdx",
+    "resourceIds": ["w1-ref-operators"],
+    "activities": [
+      {
+        "id": "w1-arithmetic",
+        "type": "prediction",
+        "completion": "automatic",
+        "config": {
+          "title": "Calculate the player's coins",
+          "source": "local coins = 50\ncoins = coins + 20\n\nlocal cost = 3 * 10\ncoins = coins - cost\n\nlocal share = coins / 2\nprint(share)",
+          "expected": "20",
+          "hint": "Track the value of coins after each line. Calculate the purchase cost before subtracting it.",
+          "placeholder": "Enter the number printed",
+          "explanation": "You have 70 coins after the addition. Three items cost 30, leaving 40. Dividing by 2 gives each player 20."
+        }
+      },
+      {
+        "id": "w1-compare",
+        "type": "prediction",
+        "config": {
+          "source": "local coins = 20\nprint(coins >= 15)",
+          "expected": "true",
+          "explanation": "20 is greater than 15, so the comparison gives true.",
+          "hint": "Does 20 reach the minimum of 15? Type true or false.",
+          "title": "Compare coins with the minimum",
+          "placeholder": "Enter a lowercase boolean"
+        },
+        "completion": "automatic"
+      },
+      {
+        "id": "w1-logic",
+        "type": "prediction",
+        "completion": "automatic",
+        "config": {
+          "title": "Can the player open the gate?",
+          "source": "local hasKey = true\nlocal hasEnoughCoins = false\nlocal isVIP = false\n\nprint(hasKey and hasEnoughCoins)\nprint(hasKey or isVIP)\nprint(not hasEnoughCoins)",
+          "expected": "false\ntrue\ntrue",
+          "hint": "and requires both conditions, or requires at least one condition, and not reverses a boolean value.",
+          "placeholder": "Enter three booleans, one per line",
+          "explanation": "The player has a key but too few coins, so and gives false. The key alone satisfies or. Reversing hasEnoughCoins with not gives true."
+        }
+      },
+      {
+        "id": "w1-exact",
+        "type": "boolean",
+        "config": {
+          "prompt": "With exactly 10 coins, the example prints Not enough coins!",
+          "answer": false,
+          "explanation": "The equality in >= includes 10. Only 5 fails here. 10, 15 and 20 print Purchase successful!",
+          "incorrect": "Compare >= with >. Which one includes the price itself?",
+          "title": "Which shop branch runs at the exact price?"
+        },
+        "completion": "automatic"
+      }
+    ],
+    "requiredActivityIds": ["w1-arithmetic", "w1-compare", "w1-logic", "w1-exact"]
+  },
+  {
+    "id": "w1-state",
+    "title": "Game State",
+    "objectives": ["Describe a purchase before and after it happens."],
+    "order": 7,
+    "weekId": "week-01",
+    "body": "state.mdx",
+    "resourceIds": ["w1-ref-variables", "w1-ref-operators"],
+    "activities": [
+      {
+        "id": "w1-purchase",
+        "type": "quiz",
+        "config": {
+          "prompt": "Which snapshot follows one successful purchase?",
+          "choices": [
+            "coins = 25, health = 80, hasKey = false",
+            "coins = 15, health = 70, hasKey = false",
+            "coins = 15, health = 80, hasKey = false"
+          ],
+          "correctIndex": 2,
+          "explanation": "Only coins change, from 25 to 15. With just 5 coins, the shop would refuse and leave 5.",
+          "incorrect": "Subtract 10 from the payment variable alone."
+        },
+        "completion": "automatic"
+      },
+      {
+        "id": "w1-gate",
+        "type": "simulation",
+        "config": {
+          "title": "After shopping · Open the gate",
+          "instructions": "Start with the remaining 15 coins. Each step adds 5. Reach 25 and tick the key box to unlock. Try changing the order.",
+          "variable": "coins",
+          "start": 15,
+          "delta": 5,
+          "threshold": 25,
+          "iterations": 3,
+          "flag": "I have the key",
+          "goal": "unlock",
+          "hint": "Check both sides of and. A key alone cannot cover missing coins.",
+          "explanation": "Both conditions hold. Untick the key and see which value stays unchanged."
+        },
+        "completion": "automatic"
+      }
+    ],
+    "requiredActivityIds": ["w1-purchase", "w1-gate"]
+  },
+  {
+    "id": "w1-coin",
+    "title": "Interactive Coin Mechanic",
+    "objectives": ["Trace a touch through a condition and test one collection in Studio."],
+    "order": 8,
+    "weekId": "week-01",
+    "body": "coin.mdx",
+    "resourceIds": ["w1-ref-touch", "w1-ref-testing", "w1-ref-output"],
+    "activities": [
+      {
+        "id": "w1-coin-build",
+        "type": "guided",
+        "completion": "automatic",
+        "config": {
+          "title": "Build a Collectible Coin",
+          "instructions": "Complete the following challenges to construct a working coin mechanic.",
+          "pairs": [
+            {
+              "id": "container",
+              "code": "script.Parent",
+              "description": "Access the object containing the script.",
+              "incorrect": "Look one level up in Explorer."
+            },
+            {
+              "id": "contact",
+              "code": "Touched",
+              "description": "Detect contact with another part.",
+              "incorrect": "Which event starts the response?"
+            },
+            {
+              "id": "state",
+              "code": "collected",
+              "description": "Track whether the coin has been collected.",
+              "incorrect": "Think about what changes after the first touch."
+            },
+            {
+              "id": "remove",
+              "code": "Destroy()",
+              "description": "Remove the coin from the game.",
+              "incorrect": "What happens to Coin in Explorer at the end?"
+            }
+          ],
+          "questions": [
+            {
+              "prompt": "Which condition ensures that a character touches the coin and it hasn't been collected yet?",
+              "options": [
+                "if humanoid or collected then",
+                "if humanoid and collected then",
+                "if humanoid and not collected then",
+                "if not humanoid then"
+              ],
+              "correctIndex": 2,
+              "hint": "Both requirements must be satisfied at the same time.",
+              "incorrect": "Check whether the flag should be set before the first pickup."
+            }
+          ],
+          "template": "local coin = script.[BLANK_1]\nlocal collected = [BLANK_2]\n\ncoin.[BLANK_3]:Connect(function(hit)\n    local character = hit.Parent\n    local humanoid = character:FindFirstChildOfClass(\"Humanoid\")\n\n    if humanoid [BLANK_4] not collected then\n        collected = [BLANK_5]\n        print(\"Coin collected!\")\n        coin:[BLANK_6]()\n    end\nend)",
+          "blanks": [
+            {
+              "answer": "Parent",
+              "hint": "Which property leads from a Script to its container?",
+              "incorrect": "Use a property name with an initial capital."
+            },
+            {
+              "answer": "false",
+              "hint": "Has anyone collected the coin when the game starts?",
+              "incorrect": "Use the lowercase boolean for an unused coin."
+            },
+            {
+              "answer": "Touched",
+              "hint": "Which event fires on contact?",
+              "incorrect": "Check the event name and its capital letter."
+            },
+            {
+              "answer": "and",
+              "hint": "Must one test pass, or both?",
+              "incorrect": "Join the two checks with a Luau logical operator."
+            },
+            {
+              "answer": "true",
+              "hint": "What should the flag say after a valid pickup?",
+              "incorrect": "Change the starting boolean before showing the message."
+            },
+            {
+              "answer": "Destroy",
+              "hint": "Which method removes an object?",
+              "incorrect": "Enter the method name only. The parentheses are already there."
+            }
+          ],
+          "wordBank": ["true", "and", "Destroy", "false", "Parent", "Touched"],
+          "completedCode": "local coin = script.Parent\nlocal collected = false\n\ncoin.Touched:Connect(function(hit)\n    local character = hit.Parent\n    local humanoid = character:FindFirstChildOfClass(\"Humanoid\")\n\n    if humanoid and not collected then\n        collected = true\n        print(\"Coin collected!\")\n        coin:Destroy()\n    end\nend)"
+        }
+      },
+      {
+        "id": "w1-coin-touch",
+        "type": "studio",
+        "config": {
+          "instructions": "Build and test the one-use coin.",
+          "guide": {
+            "objective": "Make a coin disappear once when a character touches it. Watch Output for confirmation.",
+            "objects": [
+              "A Baseplate and one Part named Coin in Workspace.",
+              "A normal Script directly inside Coin."
+            ],
+            "hierarchy": "Workspace\n  Coin (Part)\n    Script",
+            "steps": [
+              "Stop testing. In a new Baseplate, insert a Part and rename it Coin. Color it yellow so you can find it.",
+              "Move it beside the spawn point at waist height, within walking reach. In Properties, turn on Anchored and CanTouch. Turn off CanCollide so you can walk through it.",
+              "Add a Script with the plus next to Coin in Explorer. Replace its contents with the completed script from the challenge above. Open Output."
+            ],
+            "code": "local coin = script.Parent\nlocal collected = false\n\ncoin.Touched:Connect(function(hit)\n    local character = hit.Parent\n    local humanoid = character:FindFirstChildOfClass(\"Humanoid\")\n\n    if humanoid and not collected then\n        collected = true\n        print(\"Coin collected!\")\n        coin:Destroy()\n    end\nend)",
+            "expected": "On the first qualifying touch, Output shows Coin collected! once and Coin disappears. No balance changes. The message is for you in Studio. The disappearing coin is the player’s feedback.",
+            "testing": [
+              "Start Test (F5) with your avatar. Wait away from Coin. Check that it stays in place.",
+              "Walk through Coin. Check Output and Explorer. Cross the same spot again and check that no second message appears.",
+              "Stop and start a fresh test. The original coin should be back. Try another pickup."
+            ],
+            "mistakes": [
+              "No response? Confirm Script is inside Coin, CanTouch is on and the avatar’s body actually makes contact. Use Test with an avatar.",
+              "Check capitals in Humanoid and Touched. Compare the final end and end) with the completed script. Read the first error in Output."
+            ],
+            "checklist": [
+              {
+                "id": "w1-coin-1",
+                "label": "I checked the hierarchy and tested the script in Studio."
+              },
+              {
+                "id": "w1-coin-2",
+                "label": "I saw one message and the coin disappeared."
+              },
+              {
+                "id": "w1-coin-3",
+                "label": "I revisited the spot, restarted the test and collected again."
+              }
+            ],
+            "codeFrom": "w1-coin-build"
+          }
+        },
+        "completion": "manual"
+      }
+    ],
+    "requiredActivityIds": ["w1-coin-build", "w1-coin-touch"]
+  },
+  {
+    "id": "w1-design",
+    "title": "Mechanic Design",
+    "objectives": ["Plan a small interaction before writing code."],
+    "order": 9,
+    "weekId": "week-01",
+    "body": "design.mdx",
+    "resourceIds": ["w1-ref-touch"],
+    "activities": [
+      {
+        "id": "w1-plan",
+        "type": "worksheet",
+        "config": {
+          "title": "Plan your mechanic",
+          "requireAll": true,
+          "fields": [
+            {
+              "id": "w1-plan-1",
+              "label": "Mechanic — what can the player do?",
+              "hint": "Pick one interaction, like using a button or a checkpoint.",
+              "placeholder": "The player can …",
+              "responseGuidance": "One action."
+            },
+            {
+              "id": "w1-plan-2",
+              "label": "Input — what action will you detect?",
+              "hint": "What happens just before the game reacts? Think of a touch or a click.",
+              "placeholder": "The game detects …",
+              "responseGuidance": "One short phrase."
+            },
+            {
+              "id": "w1-plan-3",
+              "label": "Rule — when should it work?",
+              "hint": "Imagine a player trying without the right item. What should the game check?",
+              "placeholder": "It works only if …",
+              "responseGuidance": "One rule."
+            },
+            {
+              "id": "w1-plan-4",
+              "label": "State — what value changes, from what to what?",
+              "hint": "Trace a value just before and just after the action.",
+              "placeholder": "___ changes from ___ to ___.",
+              "responseGuidance": "Name the value and both states."
+            },
+            {
+              "id": "w1-plan-5",
+              "label": "Output — what will the player notice?",
+              "hint": "Picture the screen or sound from the player’s point of view.",
+              "placeholder": "The player notices …",
+              "responseGuidance": "One visible or audible cue."
+            }
+          ]
+        },
+        "completion": "manual"
+      }
+    ],
+    "requiredActivityIds": ["w1-plan"]
+  },
+  {
+    "id": "w1-debug",
+    "title": "Debugging",
+    "objectives": ["Find and repair a logic error even when the script runs."],
+    "order": 10,
+    "weekId": "week-01",
+    "body": "debug.mdx",
+    "resourceIds": ["w1-ref-output", "w1-ref-operators"],
+    "activities": [
+      {
+        "id": "w1-reversed",
+        "type": "prediction",
+        "config": {
+          "source": "local coins = 5\nif coins >= 10 then\n    print(\"Not enough coins!\")\nelse\n    print(\"Purchase successful!\")\nend",
+          "expected": "Purchase successful!",
+          "explanation": "5 fails the comparison, so else wrongly announces success. The two messages are reversed. A script can run and still give the wrong result.",
+          "hint": "Follow else. Copy the text it prints, even if the shop is wrong."
+        },
+        "completion": "automatic"
+      },
+      {
+        "id": "w1-repair",
+        "type": "worksheet",
+        "config": {
+          "title": "Test one change",
+          "requireAll": true,
+          "fields": [
+            {
+              "id": "w1-repair-1",
+              "label": "Expected vs actual — run the example in a spare Script. How does Output differ from the intended message?",
+              "hint": "Use the same coin amount for your prediction and your Studio test.",
+              "placeholder": "Expected … Actual …",
+              "responseGuidance": "Two short observations."
+            },
+            {
+              "id": "w1-repair-2",
+              "label": "Hypothesis — which lines would you change and why?",
+              "hint": "Follow the branch taken for that amount. Which line controls the message?",
+              "placeholder": "I suspect … because …",
+              "responseGuidance": "One or two sentences."
+            },
+            {
+              "id": "w1-repair-3",
+              "label": "Test and fix — record your correction and what you observed with 5, 10 and 20.",
+              "hint": "Compare the shop below, at and above the price. Read Output each time.",
+              "placeholder": "Change … 5 … 10 … 20 …",
+              "responseGuidance": "One change and three test notes."
+            }
+          ],
+          "label": "I tested my correction and reviewed my notes."
+        },
+        "completion": "manual"
+      }
+    ],
+    "requiredActivityIds": ["w1-reversed", "w1-repair"]
+  },
+  {
+    "id": "w1-exit",
+    "title": "Knowledge Check",
+    "objectives": ["Explain a new interaction without looking back."],
+    "order": 11,
+    "weekId": "week-01",
+    "body": "exit.mdx",
+    "resourceIds": ["w1-ref-variables"],
+    "activities": [
+      {
+        "id": "w1-ticket",
+        "type": "worksheet",
+        "config": {
+          "title": "Exit ticket",
+          "requireAll": true,
+          "fields": [
+            {
+              "id": "w1-ticket-1",
+              "label": "What does a variable do?",
+              "hint": "Think about how a game keeps track of health or coins.",
+              "placeholder": "A variable helps me …",
+              "responseGuidance": "One sentence."
+            },
+            {
+              "id": "w1-ticket-2",
+              "label": "Give one example each of a number, string and boolean. How do they differ?",
+              "hint": "Imagine a score, a player title and a switch. How would each look in Luau?",
+              "placeholder": "Number … String … Boolean …",
+              "responseGuidance": "Three examples and a short comparison."
+            },
+            {
+              "id": "w1-ticket-3",
+              "label": "When would you use a condition?",
+              "hint": "Imagine a door that needs a key. When must the game make a decision?",
+              "placeholder": "I would use a condition when …",
+              "responseGuidance": "One or two sentences."
+            },
+            {
+              "id": "w1-ticket-4",
+              "label": "What is game state? Name one value before and after opening.",
+              "hint": "Imagine returning to the same chest. What should the game still know?",
+              "placeholder": "State means … Before … After …",
+              "responseGuidance": "A definition and one change."
+            },
+            {
+              "id": "w1-ticket-5",
+              "label": "How can the game respond to a player action? Trace the door.",
+              "hint": "Start at the door and follow the action through the check to the result.",
+              "placeholder": "First … If … Then …",
+              "responseGuidance": "Three linked steps."
+            },
+            {
+              "id": "w1-ticket-6",
+              "label": "One thing I understand now…",
+              "hint": "Which part of today’s Studio work could you explain to a friend?",
+              "placeholder": "Now I can explain …",
+              "responseGuidance": "One idea."
+            },
+            {
+              "id": "w1-ticket-7",
+              "label": "One thing I still wonder about…",
+              "hint": "Recall a moment when the game surprised you. What would you test next?",
+              "placeholder": "What would happen if …?",
+              "responseGuidance": "One question."
+            }
+          ],
+          "label": "I compared my answers and reflected."
+        },
+        "completion": "manual"
+      }
+    ],
+    "requiredActivityIds": ["w1-ticket"]
+  }
+]

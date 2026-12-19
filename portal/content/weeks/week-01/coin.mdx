@@ -1,0 +1,22 @@
+## Action → event → condition → result
+
+Walk into the coin. On the first qualifying touch, a message appears in Output and the coin disappears. The script does not add currency.
+
+## How the parts work together
+
+- In Explorer, the Script sits inside Coin. Use `script.Parent` to reach the object that contains it.
+- The `Touched` event signals contact. `Connect` attaches a function that receives the other part as `hit`. We will explore functions next week.
+- The script checks `hit.Parent` for a direct child of class `Humanoid`. A loose block usually fails this check. An NPC can pass it, and contact through a nested accessory can be missed.
+- The boolean `collected` records whether the coin has been taken. Change it before calling `print` and removing the coin with `Destroy()`.
+
+<Activity id="w1-coin-build" />
+
+## Build and test in Roblox Studio
+
+Copy the completed script above. Use Roblox Studio on a computer for the following steps. This page checks your answers without running the script.
+
+<Activity id="w1-coin-touch" />
+
+## Optional challenge
+
+Stop the test. Change only the Output message to `"You found a coin!"`. Test again and check that the new message appears once and the coin disappears.

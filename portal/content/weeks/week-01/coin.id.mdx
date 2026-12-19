@@ -1,0 +1,22 @@
+## Aksi → peristiwa → kondisi → hasil
+
+Berjalanlah menyentuh koin. Saat sentuhan pertama memenuhi syarat, pesan muncul di Output dan koin menghilang. Skrip ini tidak menambah saldo.
+
+## Cara kerja setiap bagian
+
+- Di Explorer, Script berada di dalam Coin. Gunakan `script.Parent` untuk mengakses objek yang memuatnya.
+- Peristiwa `Touched` menandakan sentuhan. `Connect` menghubungkan fungsi yang menerima bagian lain sebagai `hit`. Kita akan mempelajari fungsi minggu depan.
+- Skrip memeriksa apakah `hit.Parent` memiliki anak langsung dari kelas `Humanoid`. Balok lepas biasanya tidak lolos. NPC bisa lolos, sedangkan sentuhan melalui aksesori bertingkat bisa terlewat.
+- Nilai boolean `collected` mencatat apakah koin sudah diambil. Ubah nilainya sebelum memanggil `print` dan menghapus koin dengan `Destroy()`.
+
+<Activity id="w1-coin-build" />
+
+## Buat dan uji di Roblox Studio
+
+Salin skrip lengkap di atas. Gunakan Roblox Studio di komputer untuk mengikuti langkah berikut. Halaman ini memeriksa jawabanmu tanpa menjalankan skrip.
+
+<Activity id="w1-coin-touch" />
+
+## Tantangan opsional
+
+Hentikan pengujian. Ubah hanya pesan di Output menjadi `"You found a coin!"`. Uji lagi dan pastikan pesan baru muncul satu kali dan koin menghilang.

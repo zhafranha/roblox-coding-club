@@ -1,0 +1,108 @@
+{
+  "description": "How can a coin react to a touch? Plan the rule, follow the code and test a disappearing coin in Roblox Studio. Then build one small interaction of your own.",
+  "objectives": [
+    "Trace input, logic, state and feedback. Order an algorithm.",
+    "Use variables, types, operators and conditions to predict a decision.",
+    "Test a Script in Studio, read Output and explain a fix."
+  ],
+  "sections": [
+    {
+      "title": "Before class · Tools and prerequisites",
+      "instructions": [
+        "No coding experience needed. Bring a browser and prepare Roblox Studio on a supported Windows or Mac computer. Open a Baseplate before class.",
+        "The browser checks predictions and models rules without running Luau. Use Studio for code tests. You can finish these on a computer later."
+      ]
+    },
+    {
+      "title": "Live session · 60 minutes",
+      "instructions": [
+        "0–6 · Pick a favorite game. Trace a coin with a partner.",
+        "6–12 · Arrange the treasure chest algorithm.",
+        "12–21 · Find Part, Script and Output. Test a greeting.",
+        "21–34 · Predict coins, compare types and trace the shop at its exact price.",
+        "34–51 · Build the guided coin together. Test a touch and explain the state change.",
+        "51–56 · Trace the reversed messages together.",
+        "56–60 · Share one insight and one question. Pick a mission idea."
+      ]
+    },
+    {
+      "title": "Independent practice · 60–90 minutes",
+      "instructions": [
+        "15–25 min · Finish checks, the gate model, Studio tests and the exit ticket. You can revisit every activity.",
+        "10–15 min · Verify the shop fix and sketch one mechanic in the worksheet.",
+        "35–50 min · Build, test and explain your weekly mission. Optional extra practice — change the coin message and retest."
+      ]
+    }
+  ],
+  "resourceIds": ["w1-ref-setup", "w1-ref-output", "w1-ref-testing"],
+  "assignment": {
+    "id": "w1-mission",
+    "title": "Weekly Mission · Build One Mechanic",
+    "localReview": true,
+    "objectives": [
+      "Before our next meeting, independently build and explain one working interaction in Studio."
+    ],
+    "requirements": [
+      "Keep a saved Studio project with one interactive object, at least one variable and at least one condition that affects the result.",
+      "Keep short notes explaining the mechanic, your tests and one problem you encountered."
+    ],
+    "instructions": [
+      "Choose a collectible, button, checkpoint or door. Start from your design worksheet. Decide what will make your version different.",
+      "Build one Part and its Script. Adapt the coin pattern. For example, make a collectible that works only while a key variable is true.",
+      "Predict a success and a refusal. Test both in Studio, changing the starting value between tests if needed. Read Output, improve one detail and retest.",
+      "Save your work locally and answer the reflection questions. Keep it ready to show your teacher."
+    ],
+    "criteria": [
+      "The intended action produces clear feedback when allowed. A failed check prevents the effect.",
+      "You can point to the variable and condition, explain both test results and describe the problem in your own words."
+    ],
+    "challenges": [
+      "Optional — give the refused action its own message. Predict how repeated touches might affect Output."
+    ],
+    "checklist": [
+      {
+        "id": "w1-mission-check-1",
+        "label": "I used a variable and a condition in my own mechanic."
+      },
+      {
+        "id": "w1-mission-check-2",
+        "label": "I tested an allowed action and saw the intended response."
+      },
+      {
+        "id": "w1-mission-check-3",
+        "label": "I tested a blocked action and checked that the effect did not happen."
+      },
+      {
+        "id": "w1-mission-check-4",
+        "label": "I recorded a problem, retested and explained the result."
+      },
+      {
+        "id": "w1-mission-check-5",
+        "label": "I finished and saved my working project and notes locally."
+      }
+    ],
+    "reflections": [
+      {
+        "id": "w1-notes-1",
+        "label": "How does your mechanic work, from action to feedback? What does your variable remember?",
+        "hint": "Replay a successful attempt. Where does the game need to remember something?",
+        "placeholder": "When … my variable … so the player …",
+        "responseGuidance": "Two sentences or a short list."
+      },
+      {
+        "id": "w1-notes-2",
+        "label": "What went wrong? Compare expected and actual results. What did you suspect and change?",
+        "hint": "Choose one failed test. Look for the first point where the result differed.",
+        "placeholder": "I expected … I saw … I tried … because …",
+        "responseGuidance": "Note the mismatch, cause and change."
+      },
+      {
+        "id": "w1-notes-3",
+        "label": "What happened in each test after your change? What would you improve next?",
+        "hint": "Compare an allowed action with a blocked one. What could be clearer for the player?",
+        "placeholder": "Allowed … Blocked … Next …",
+        "responseGuidance": "Two results and one improvement."
+      }
+    ]
+  }
+}
