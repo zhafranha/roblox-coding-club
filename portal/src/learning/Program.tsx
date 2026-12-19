@@ -40,7 +40,7 @@ function describe(result: ExecutionResult) {
         internal: 'Execution failed',
       }[result.reason],
     ) +
-    ' Â· ' +
+    ' · ' +
     result.message
   )
 }
@@ -138,7 +138,7 @@ export function Program({ activity: a, done, mark }: Props) {
           {a.type === 'debugging' && (
             <>
               <div>
-                <h3>{msg('Actual result Â· original example')}</h3>
+                <h3>{msg('Actual result · original example')}</h3>
                 <p>{a.config.actual}</p>
               </div>
               <Textarea
@@ -193,12 +193,12 @@ export function Program({ activity: a, done, mark }: Props) {
           )}
         </Notice>
       ) : (
-        <p className="muted small">{msg('Controlled local execution Â· Standalone Luau only')}</p>
+        <p className="muted small">{msg('Controlled local execution · Standalone Luau only')}</p>
       )}
       <div role="status" aria-atomic="true" className="stack">
         <p className="mistake">
           {running
-            ? msg('Runningâ€¦')
+            ? msg('Running…')
             : result
               ? describe(result)
               : __LOCAL_LUAU__
