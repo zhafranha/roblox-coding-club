@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+*.woff2 binary
+/task-01-poc/** -text

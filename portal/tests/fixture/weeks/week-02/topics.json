@@ -1,0 +1,264 @@
+[
+  {
+    "id": "fixture-beta",
+    "title": "Practice workspace 2",
+    "order": 1,
+    "weekId": "week-02",
+    "objectives": ["Try the controls below."],
+    "resourceIds": ["guide"],
+    "body": "beta.mdx",
+    "activities": [
+      {
+        "id": "beta-reading",
+        "type": "reading",
+        "completion": "manual",
+        "config": {
+          "title": "Read the example"
+        }
+      }
+    ]
+  },
+  {
+    "id": "practice-lab-checks",
+    "title": "Reason about values",
+    "order": 2,
+    "weekId": "week-02",
+    "objectives": ["Check your understanding of decisions and state."],
+    "body": "checks.mdx",
+    "resourceIds": [],
+    "activities": [
+      {
+        "type": "quiz",
+        "id": "quiz-branch",
+        "completion": "automatic",
+        "config": {
+          "prompt": "A timer reads 5. Which test is true?",
+          "choices": ["timer < 5", "timer >= 5", "timer == 0"],
+          "correctIndex": 1,
+          "incorrect": "Check the boundary. The timer is exactly 5.",
+          "explanation": "Greater than or equal includes 5."
+        }
+      },
+      {
+        "type": "multiple",
+        "id": "quiz-many",
+        "completion": "automatic",
+        "config": {
+          "prompt": "Which values have the Boolean type?",
+          "choices": ["true", "\"false\"", "false", "1"],
+          "correctIndices": [0, 2],
+          "incorrect": "Quoted words are strings. Numbers have their own type.",
+          "explanation": "Only true and false are Boolean literals."
+        }
+      },
+      {
+        "type": "boolean",
+        "id": "quiz-flag",
+        "completion": "automatic",
+        "config": {
+          "prompt": "The expression true and false evaluates to true.",
+          "answer": false,
+          "require": "attempt",
+          "incorrect": "Both inputs must be true for and to succeed.",
+          "explanation": "One false input makes the expression false."
+        }
+      }
+    ]
+  },
+  {
+    "id": "practice-lab-logic",
+    "title": "Trace a signal",
+    "order": 3,
+    "weekId": "week-02",
+    "objectives": ["Follow a loop, then test the condition that opens a gate."],
+    "body": "logic.mdx",
+    "resourceIds": [],
+    "activities": [
+      {
+        "type": "sequencing",
+        "id": "order-signal",
+        "completion": "automatic",
+        "config": {
+          "prompt": "Put the signal controller in order. Read before deciding.",
+          "steps": ["Show the result", "Read the switch", "Check the rule"],
+          "order": [1, 2, 0],
+          "hint": "The display needs a decision before it can show a result.",
+          "explanation": "Read the input, evaluate the rule, then update the display."
+        }
+      },
+      {
+        "type": "prediction",
+        "id": "trace-charge",
+        "completion": "automatic",
+        "config": {
+          "source": "local charge = 0\nfor pulse = 1, 3 do\n    charge += 2\n    print(charge)\nend",
+          "expected": "2\n4\n6",
+          "hint": "Start at zero and add two before each print.",
+          "explanation": "Three pulses raise charge to 2, then 4, then 6."
+        }
+      },
+      {
+        "type": "simulation",
+        "id": "gate-model",
+        "completion": "automatic",
+        "config": {
+          "title": "Signal gate",
+          "instructions": "Raise the charge to at least 6 and switch on the relay to unlock the gate.",
+          "variable": "charge",
+          "flag": "Relay on",
+          "start": 0,
+          "delta": 2,
+          "iterations": 5,
+          "threshold": 6,
+          "goal": "unlock",
+          "explanation": "Charge reached the threshold and the relay is on."
+        }
+      }
+    ]
+  },
+  {
+    "id": "practice-lab-code",
+    "title": "Experiment with Luau",
+    "order": 4,
+    "weekId": "week-02",
+    "objectives": ["Change a small program and compare the result with your prediction."],
+    "body": "code.mdx",
+    "resourceIds": [],
+    "activities": [
+      {
+        "type": "playground",
+        "id": "try-luau",
+        "completion": "manual",
+        "config": {
+          "title": "Loop workspace",
+          "instructions": "Change the number of pulses. What happens to the last value?",
+          "starter": "local charge = 0\nfor pulse = 1, 3 do\n    charge += 2\n    print(charge)\nend"
+        }
+      },
+      {
+        "type": "challenge",
+        "id": "pulse-task",
+        "completion": "automatic",
+        "config": {
+          "title": "Double a reading",
+          "instructions": "Modify the print expression to double the reading.",
+          "behavior": "For a reading of 7, print 14 on one line.",
+          "starter": "local reading = 7\nprint(reading)",
+          "expected": "14",
+          "requireChange": true,
+          "hint": "Use multiplication in the print call.",
+          "reasoning": "Why will your expression work with a different reading?",
+          "explanation": "Multiplying reading by 2 uses its current value."
+        }
+      },
+      {
+        "type": "debugging",
+        "id": "repair-task",
+        "completion": "automatic",
+        "config": {
+          "title": "Repair a counter",
+          "instructions": "Find why the counter stops too early. Test your idea and fix the loop.",
+          "starter": "local ticks = 0\nfor i = 1, 2 do\n    ticks += 1\nend\nprint(ticks)",
+          "actual": "The original example prints 2.",
+          "behavior": "Count three ticks and print 3.",
+          "expected": "3",
+          "hint": "Inspect the upper bound.",
+          "explanation": "A numeric loop includes its upper bound."
+        }
+      }
+    ],
+    "requiredActivityIds": ["try-luau"]
+  },
+  {
+    "id": "practice-lab-design",
+    "title": "Plan and test a mechanic",
+    "order": 5,
+    "weekId": "week-02",
+    "objectives": ["Sketch an idea and check a small change in Studio."],
+    "body": "design.mdx",
+    "resourceIds": [],
+    "activities": [
+      {
+        "type": "studio",
+        "id": "studio-guide",
+        "completion": "manual",
+        "config": {
+          "instructions": "Test a color change",
+          "guide": {
+            "objective": "Set the color of a test part using a server script.",
+            "objects": ["One anchored Part named Beacon", "A Script inside Beacon"],
+            "steps": [
+              "Create the part in an empty place.",
+              "Insert a Script under Beacon and enter the example."
+            ],
+            "hierarchy": "Workspace\n└─ Beacon (Part)\n   └─ Script",
+            "code": "script.Parent.Color = Color3.fromRGB(60, 140, 255)",
+            "expected": "The part turns blue during play.",
+            "testing": ["Start Play and check the part color. Stop the test."],
+            "mistakes": ["Placing the Script outside the part changes what Parent refers to."],
+            "checklist": [
+              {
+                "id": "studio-tree",
+                "label": "Checked the Explorer hierarchy"
+              },
+              {
+                "id": "studio-test",
+                "label": "Observed the color change"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "worksheet",
+        "id": "design-sheet",
+        "completion": "manual",
+        "config": {
+          "title": "Mechanic design",
+          "fields": [
+            {
+              "label": "Mechanic",
+              "id": "sheet-field-0"
+            },
+            {
+              "label": "Input",
+              "id": "sheet-field-1"
+            },
+            {
+              "label": "Rules",
+              "id": "sheet-field-2"
+            },
+            {
+              "label": "State",
+              "id": "sheet-field-3"
+            },
+            {
+              "label": "Output",
+              "id": "sheet-field-4"
+            },
+            {
+              "label": "Algorithm",
+              "id": "sheet-field-5"
+            },
+            {
+              "label": "Testing considerations",
+              "id": "sheet-field-6"
+            },
+            {
+              "label": "Reflection",
+              "id": "sheet-field-7"
+            }
+          ]
+        }
+      },
+      {
+        "type": "mission",
+        "id": "self-review",
+        "completion": "manual",
+        "config": {
+          "objective": "I explained the input, rule and outcome to a partner."
+        }
+      }
+    ]
+  }
+]

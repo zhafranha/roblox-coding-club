@@ -1,0 +1,176 @@
+@reference './styles.css';
+.core .sidebar .course-nav li svg {
+  flex-shrink: 0;
+}
+.core .course-nav .locked-link {
+  font-size: 0.82rem;
+}
+.core .course-nav .locked-link svg {
+  flex: none;
+}
+.core .course-nav .index {
+  align-self: flex-start;
+  margin-top: 0.12rem;
+}
+.core .week-card .week-description h2 {
+  max-width: none;
+}
+.core .week-card .week-description p {
+  color: var(--color-ink);
+}
+.core .quick {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: var(--target);
+  font-size: var(--text-ui);
+}
+.core .quick svg:first-child {
+  color: var(--color-link);
+}
+.core .quick:hover {
+  color: var(--color-link);
+}
+.core .week-line {
+  display: grid;
+  grid-template-columns: 2.4rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem var(--panel-pad);
+}
+.core .week-line + .week-line {
+  border-top: 1px solid var(--color-line);
+}
+.core .week-line:is(a):hover {
+  background: var(--color-hover);
+}
+.core .week-line .num {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  color: var(--color-muted);
+  font-size: var(--text-ui);
+  font-weight: 600;
+}
+.core .week-line:is(a) .num {
+  color: var(--color-link);
+  background: var(--color-selected);
+}
+.core .checklist > .choice {
+  padding-block: var(--space-2);
+}
+.core .checklist > .choice + .meter {
+  padding-top: var(--space-3);
+}
+.core .lesson-body {
+  line-height: 1.75;
+}
+.core .lesson-body :is(ul, ol) {
+  padding-left: 1.5rem;
+  list-style: disc;
+}
+.core .lesson-body ol {
+  list-style: decimal;
+}
+.core .lesson-body a {
+  color: var(--color-link);
+  text-decoration: underline;
+}
+.core .lesson-body :not(pre) > code {
+  color: var(--color-code);
+}
+.core .file {
+  width: 100%;
+  max-width: 100%;
+  font-size: var(--text-ui);
+}
+.core .file::file-selector-button {
+  background: var(--color-raised);
+  padding: 0.6rem;
+  border-radius: var(--radius-control);
+  margin-right: 0.5rem;
+  cursor: pointer;
+}
+@variant max-sm {
+  .core .week-line {
+    grid-template-columns: 2rem 1fr;
+    gap: 0.5rem 1rem;
+  }
+  .core .week-line .badge {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .core .week-card .week-art {
+    height: 6.25rem;
+    width: 38%;
+    top: 0.1rem;
+  }
+  .core .week-card .week-description h2 {
+    margin-top: 3.1rem;
+    min-height: 0;
+  }
+  .core .week-card .week-description .eyebrow {
+    max-width: 67%;
+  }
+  .core .tool-label {
+    display: none;
+  }
+}
+.core .topbar a[aria-label] {
+  justify-content: center;
+  min-width: var(--target);
+}
+@media (max-width: 22rem) {
+  .core .brand img {
+    display: none;
+  }
+}
+@media (max-width: 25rem) {
+  .core .topbar:has(.text-warning) .brand img {
+    display: none;
+  }
+  .core .topbar nav {
+    gap: 0;
+  }
+  .core .topbar {
+    padding-right: 0;
+  }
+}
+
+.language-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--color-ink);
+}
+.language-picker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.language-picker:focus-within {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+@media (max-width: 420px) {
+  .topbar nav {
+    gap: 0.4rem;
+  }
+  .topbar .text-warning {
+    display: none;
+  }
+  .brand {
+    min-width: 0;
+  }
+  .topbar {
+    gap: 0.25rem;
+  }
+}

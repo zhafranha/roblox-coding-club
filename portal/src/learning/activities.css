@@ -1,0 +1,145 @@
+@reference '../app/styles.css';
+.learning {
+  overflow-wrap: anywhere;
+}
+.learning .step-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.7rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  padding: 0.45rem 0.65rem;
+  background: var(--color-canvas);
+}
+.learning .step-row .cluster {
+  gap: 0;
+  flex-wrap: nowrap;
+}
+.learning legend {
+  margin-bottom: var(--space-2);
+}
+.learning .choice {
+  min-height: var(--target);
+}
+.learning .field:not(.short-answer) textarea {
+  min-height: 6rem;
+}
+.learning .lu-editor {
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+}
+.learning .lu-editor:focus-within {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+.lu-editor .cm-editor {
+  background: var(--color-canvas);
+  font: 0.95rem/1.75 var(--font-mono);
+}
+.lu-editor .cm-editor .cm-scroller {
+  overflow: auto;
+  min-height: 10rem;
+  max-height: 24rem;
+  font: inherit;
+}
+.lu-editor .cm-editor .cm-content {
+  padding-block: 0.75rem;
+}
+.lu-editor .cm-editor .cm-gutters {
+  background: var(--color-surface);
+  color: var(--color-muted);
+  border-color: var(--color-line);
+}
+.lu-editor .cm-editor .cm-line {
+  padding-inline: 1rem;
+}
+.lu-editor .cm-editor .cm-activeLine {
+  background: var(--color-selected);
+}
+.lu-editor .cm-editor .cm-cursor {
+  border-color: var(--color-ink);
+}
+.lu-editor .cm-editor .cm-selectionBackground {
+  background: var(--color-selected);
+}
+.lu-key {
+  color: var(--color-code-keyword);
+}
+.lu-str {
+  color: var(--color-code-string);
+}
+.lu-num {
+  color: var(--color-code-number);
+}
+.sim-state {
+  background: var(--color-canvas);
+  border: 1px solid var(--color-line);
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
+}
+.sim-state .sim-value {
+  font-size: 2rem;
+  line-height: 1.4;
+}
+.sim-track {
+  display: flex;
+  gap: 4px;
+}
+.sim-track span {
+  height: 0.75rem;
+  border-radius: 3px;
+  flex: 1;
+  background: var(--color-line);
+}
+.sim-track [data-on='true'] {
+  background: var(--color-fill);
+}
+.learning .feedback:empty {
+  display: none;
+}
+.learning .mistake {
+  white-space: pre-wrap;
+}
+@media (max-width: 27rem) {
+  .learning .step-row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .learning .step-row .cluster {
+    grid-column: 2;
+    justify-content: flex-end;
+  }
+}
+/* Keep the existing lesson panel as the single outer container. */
+.core .lesson-body .learning > .card,
+.core .checklist .learning > .card {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.core .lesson-body .learning {
+  border-top: 1px solid var(--color-line);
+  padding-top: var(--space-5);
+}
+.core .checklist:has(.learning) > div {
+  padding-block: var(--space-5);
+}
+.core .checklist:has(.learning) > div:first-child {
+  padding-top: 0;
+}
+.core .checklist:has(.learning) > .meter {
+  padding-bottom: 0;
+}
+.core .checklist:has(.learning) > div > .badge {
+  margin-bottom: var(--space-3);
+}
+.core .lesson-body .learning ol.stack {
+  padding-left: 0;
+}
+.core .learning .cm-editor .cm-gutterElement {
+  min-width: 2rem;
+}
+.learning .stack .badge {
+  align-self: flex-start;
+}

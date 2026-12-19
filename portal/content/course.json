@@ -1,0 +1,85 @@
+{
+  "id": "roblox-coding-club",
+  "title": "Roblox Coding Club",
+  "phases": [
+    {
+      "id": "phase-1",
+      "title": "Programming Foundations",
+      "order": 1
+    },
+    {
+      "id": "phase-2",
+      "title": "Game Systems",
+      "order": 2
+    },
+    {
+      "id": "phase-3",
+      "title": "Game Development",
+      "order": 3
+    },
+    {
+      "id": "phase-4",
+      "title": "Testing & Launch",
+      "order": 4
+    }
+  ],
+  "weeks": [
+    {
+      "id": "week-01",
+      "phaseId": "phase-1",
+      "title": "Game Logic & Programming Fundamentals",
+      "order": 1,
+      "status": "upcoming"
+    },
+    {
+      "id": "week-02",
+      "phaseId": "phase-1",
+      "title": "Events, Loops & Functions",
+      "order": 2,
+      "status": "upcoming"
+    },
+    {
+      "id": "week-03",
+      "phaseId": "phase-2",
+      "title": "Systems & Core Gameplay Loops",
+      "order": 3,
+      "status": "upcoming"
+    },
+    {
+      "id": "week-04",
+      "phaseId": "phase-2",
+      "title": "UI & Player Feedback",
+      "order": 4,
+      "status": "upcoming"
+    },
+    {
+      "id": "week-05",
+      "phaseId": "phase-3",
+      "title": "Game Planning & MVP",
+      "order": 5,
+      "status": "upcoming"
+    },
+    {
+      "id": "week-06",
+      "phaseId": "phase-3",
+      "title": "Game Systems & Progression",
+      "order": 6,
+      "status": "upcoming"
+    },
+    {
+      "id": "week-07",
+      "phaseId": "phase-4",
+      "title": "Playtesting & Polish",
+      "order": 7,
+      "status": "upcoming"
+    },
+    {
+      "id": "week-08",
+      "phaseId": "phase-4",
+      "title": "Publishing & Demo Day",
+      "order": 8,
+      "status": "upcoming"
+    }
+  ],
+  "announcements": []
+}

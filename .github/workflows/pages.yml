@@ -1,0 +1,41 @@
+name: Pages release (disabled)
+
+on:
+  workflow_dispatch:
+    inputs:
+      inventory_sha256:
+        description: Reviewed SHA-256 of the release inventory for this commit and repository base
+        required: true
+        type: string
+
+concurrency:
+  group: pages-release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  # Task 08B requires separate approval to remove BOTH literal false guards.
+  prepare:
+    if: ${{ false && github.ref == 'refs/heads/main' }}
+    uses: ./.github/workflows/validate.yml
+    with:
+      package_pages: true
+      inventory_sha256: ${{ inputs.inventory_sha256 }}
+
+  publish:
+    if: ${{ false && github.ref == 'refs/heads/main' && needs.prepare.result == 'success' }}
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy approved artifact
+        id: deployment
+        uses: actions/deploy-pages@v4

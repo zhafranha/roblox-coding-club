@@ -1,0 +1,48 @@
+[
+  {
+    "id": "fixture-alpha",
+    "title": "Practice workspace 1",
+    "order": 1,
+    "weekId": "week-01",
+    "objectives": ["Try the controls below."],
+    "resourceIds": ["guide", "sample"],
+    "body": "alpha.mdx",
+    "activities": [
+      {
+        "id": "alpha-reading",
+        "type": "reading",
+        "completion": "manual",
+        "config": {
+          "title": "Read the example"
+        }
+      },
+      {
+        "id": "alpha-studio",
+        "type": "studio",
+        "completion": "manual",
+        "config": {
+          "instructions": "Review the Studio workspace"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fixture-second",
+    "title": "Review the example",
+    "order": 2,
+    "weekId": "week-01",
+    "objectives": ["Try the controls below."],
+    "resourceIds": ["guide", "sample"],
+    "body": "second.mdx",
+    "activities": [
+      {
+        "id": "second-reading",
+        "type": "reading",
+        "completion": "manual",
+        "config": {
+          "title": "Read the example"
+        }
+      }
+    ]
+  }
+]

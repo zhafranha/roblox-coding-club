@@ -1,0 +1,64 @@
+.guided > div.stack {
+  border-top: 1px solid var(--color-line);
+  padding-top: var(--space-5);
+}
+.guided .field {
+  grid-template-columns: minmax(0, 1fr);
+}
+.guided .choice code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.guided fieldset {
+  min-inline-size: 0;
+}
+.guided .bank-word {
+  background: var(--color-raised);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-control);
+}
+.guided .guided-template {
+  overflow-x: auto;
+  max-width: 100%;
+  min-width: 0;
+  background: var(--color-canvas);
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  line-height: 2;
+  white-space: pre;
+}
+.guided-template input {
+  width: 10ch;
+  margin: 3px;
+  min-height: var(--target);
+  font: inherit;
+  padding: 0 0.5ch;
+  background: var(--color-raised);
+  color: var(--color-ink);
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius-control);
+}
+.guided-template input::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+.guided [data-valid='yes'] {
+  border-color: var(--color-success);
+}
+.guided [aria-invalid='true'] {
+  border-color: var(--color-danger-text);
+}
+.guided [data-result='true'] {
+  color: var(--color-success);
+}
+.guided [data-result='false'] {
+  color: var(--color-danger-text);
+}
+.guided [role='status'] {
+  font-weight: 600;
+}
+.guided [role='status']:empty,
+.guided .field span:empty {
+  display: none;
+}

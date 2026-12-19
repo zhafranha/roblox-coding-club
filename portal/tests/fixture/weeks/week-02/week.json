@@ -1,0 +1,30 @@
+{
+  "description": "Explore the practice workspace and check your progress. Development content only.",
+  "objectives": ["Navigate a sample topic.", "Record a practice step."],
+  "resourceIds": ["guide"],
+  "assignment": {
+    "id": "task-beta",
+    "title": "Practice review 2",
+    "objectives": ["Review the sample."],
+    "requirements": ["Use the practice page."],
+    "instructions": ["Read the example.", "Review your checklist."],
+    "criteria": ["Both checks are complete."],
+    "challenges": ["Open a second resource."],
+    "checklist": [
+      {
+        "id": "beta-read",
+        "label": "Read the example"
+      },
+      {
+        "id": "beta-check",
+        "label": "Review the result"
+      }
+    ],
+    "reflections": [
+      {
+        "id": "beta-notes",
+        "label": "What helped you?"
+      }
+    ]
+  }
+}

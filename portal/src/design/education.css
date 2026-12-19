@@ -1,0 +1,222 @@
+@reference '../app/styles.css';
+.bullets {
+  padding-left: 1.25rem;
+  list-style: disc;
+  font-size: 0.9375rem;
+  display: grid;
+  gap: var(--space-2);
+}
+.bullets li::marker,
+.text-link-icon {
+  color: var(--color-link);
+}
+.activity-row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 0.875rem;
+  min-height: 4.75rem;
+  padding: 0.9rem var(--panel-pad);
+}
+.activity-row + .activity-row,
+.checklist > * + * {
+  border-top: 1px solid var(--color-line);
+}
+.activity-row:hover,
+.resource-card:hover {
+  background: var(--color-raised);
+}
+.activity-row:is(:first-child) {
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+.activity-row:is(:last-child) {
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
+.activity-row:focus-visible,
+.code-panel :focus-visible {
+  outline-offset: -3px;
+}
+.activity-title {
+  display: grid;
+  gap: 4px;
+  font-size: 0.9375rem;
+}
+.activity-title strong {
+  font-weight: 560;
+}
+.activity-title .muted {
+  font-size: 0.8125rem;
+}
+.activity-icon {
+  width: 2.375rem;
+  height: 2.375rem;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--tone) 12%, transparent);
+  border-radius: 0.55rem;
+}
+.week-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(1.25rem, 2.5vw, 2.25rem);
+  background: linear-gradient(
+    110deg,
+    var(--color-surface),
+    color-mix(in srgb, var(--color-primary) 16%, var(--color-canvas))
+  );
+  border-color: color-mix(in srgb, var(--color-primary) 24%, var(--color-line));
+}
+.week-description {
+  max-width: 55%;
+}
+.week-card:not(:has(.week-art)) :is(.week-description, h2) {
+  max-width: none;
+}
+.week-description .eyebrow {
+  color: var(--color-link);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.week-description .eyebrow:before {
+  content: '';
+  width: 1.25rem;
+  height: 2px;
+  background: var(--color-fill);
+}
+.week-description h2 {
+  font-size: clamp(1.6rem, 2.2vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  margin-block: 0.7rem 0.6rem;
+}
+.week-description p {
+  font-size: 0.9375rem;
+  color: var(--color-ink);
+  max-width: 48ch;
+  text-wrap: pretty;
+}
+.week-card > .cluster {
+  margin-top: var(--space-6);
+}
+.week-art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 48%;
+  z-index: -1;
+  pointer-events: none;
+}
+.week-art svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 1;
+}
+.code-panel {
+  background: var(--color-canvas);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+}
+.code-bar {
+  background: var(--color-raised);
+  padding: 0 0.25rem 0 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: var(--text-ui);
+  gap: 4px;
+}
+.code-panel pre {
+  padding: 1rem;
+  overflow: auto;
+  font: 0.9375rem/1.75 var(--font-mono);
+  color: var(--color-ink);
+}
+.output {
+  min-height: 6rem;
+  max-height: 12rem;
+}
+.output.expanded {
+  min-height: 15rem;
+  max-height: 65vh;
+}
+.hint .accordion summary {
+  color: var(--color-warning);
+}
+.workspace .quiz legend {
+  font-size: var(--text-body);
+  margin-bottom: var(--space-2);
+}
+.resource-card {
+  min-width: 0;
+  transition: border-color var(--ease);
+  height: 100%;
+}
+.resource-card:hover {
+  border-color: var(--color-control);
+}
+.resource-card > span {
+  color: var(--color-link);
+}
+.resource-card > span:last-child {
+  margin-top: auto;
+}
+@variant max-md {
+  .week-description {
+    max-width: 57%;
+  }
+  .week-art {
+    width: 41%;
+  }
+}
+@variant max-sm {
+  .week-card {
+    padding: var(--space-5);
+  }
+  .week-description {
+    max-width: none;
+  }
+  .week-description h2 {
+    max-width: 54%;
+    min-height: 2.4em;
+    font-size: 1.55rem;
+  }
+  .week-description p {
+    margin-top: 1rem;
+  }
+  .week-art {
+    width: 49%;
+    height: 8rem;
+    right: 0;
+    top: 0;
+  }
+  .week-card > .cluster {
+    margin-top: 1.125rem;
+  }
+  .week-card .btn {
+    flex: 1 0 auto;
+  }
+  .activity-row {
+    gap: 0.7rem;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding: 0.875rem;
+  }
+  .row-arrow {
+    display: none;
+  }
+  .activity-row .badge:not(.activity-icon) {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: -4px;
+  }
+  .activity-icon {
+    width: 2rem;
+    height: 2rem;
+  }
+  .activity-title {
+    font-size: 0.875rem;
+  }
+}

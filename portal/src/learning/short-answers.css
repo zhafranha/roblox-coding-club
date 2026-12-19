@@ -1,0 +1,21 @@
+.short-answer {
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.short-answer p {
+  display: flex;
+  gap: var(--space-2);
+}
+.short-answer svg {
+  flex: none;
+  margin-top: 0.15em;
+  color: var(--color-warning);
+}
+.short-answer textarea {
+  max-height: 18rem;
+  resize: vertical;
+}
+.short-answer textarea::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}

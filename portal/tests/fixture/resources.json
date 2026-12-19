@@ -1,0 +1,18 @@
+[
+  {
+    "id": "guide",
+    "title": "Studio documentation",
+    "category": "Reference",
+    "description": "Creator Hub documentation for Studio.",
+    "url": "https://create.roblox.com/docs/studio",
+    "weekIds": ["week-01", "week-02"]
+  },
+  {
+    "id": "sample",
+    "title": "Practice sheet",
+    "category": "Worksheet",
+    "description": "A local plain text download for testing.",
+    "file": "sheet.txt",
+    "weekIds": ["week-01"]
+  }
+]

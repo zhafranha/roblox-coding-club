@@ -1,0 +1,57 @@
+name: Validate portal
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      package_pages:
+        description: Attach the validated static files for the authorized release workflow
+        required: false
+        default: false
+        type: boolean
+      inventory_sha256:
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: portal
+    env:
+      PORTAL_BASE: /${{ github.event.repository.name }}/
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24.16.0
+          cache: npm
+          cache-dependency-path: portal/package-lock.json
+      - name: Require the reviewed source list
+        working-directory: .
+        run: git ls-files | LC_ALL=C sort | diff -u PUBLIC_SOURCE_ALLOWLIST.txt -
+      - run: npm install --global npm@11.16.0 --ignore-scripts && test "$(npm -v)" = 11.16.0
+      - run: npm ci --ignore-scripts
+      - run: npm exec -- playwright install --with-deps chromium firefox webkit
+      - run: npm run validate
+      - name: Verify approved release contents and digest
+        if: ${{ inputs.package_pages == true }}
+        env:
+          APPROVED_INVENTORY: ${{ inputs.inventory_sha256 }}
+        run: node tools/check-release.ts --approved
+      - name: Package verified output
+        if: ${{ inputs.package_pages == true }}
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: portal/dist
+          retention-days: 1
