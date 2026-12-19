@@ -1,4 +1,4 @@
-name: Pages release (disabled)
+name: Pages release
 
 on:
   workflow_dispatch:
@@ -16,16 +16,15 @@ permissions:
   contents: read
 
 jobs:
-  # Task 08B requires separate approval to remove BOTH literal false guards.
   prepare:
-    if: ${{ false && github.ref == 'refs/heads/main' }}
+    if: ${{ github.ref == 'refs/heads/main' }}
     uses: ./.github/workflows/validate.yml
     with:
       package_pages: true
       inventory_sha256: ${{ inputs.inventory_sha256 }}
 
   publish:
-    if: ${{ false && github.ref == 'refs/heads/main' && needs.prepare.result == 'success' }}
+    if: ${{ github.ref == 'refs/heads/main' && needs.prepare.result == 'success' }}
     needs: prepare
     runs-on: ubuntu-latest
     timeout-minutes: 10
