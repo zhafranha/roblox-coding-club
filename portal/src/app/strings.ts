@@ -124,13 +124,13 @@ export const ui = {
     return msg('Quick links')
   },
   get activities() {
-    return msg('Weekly activities')
+    return msg('Weekly Activities')
   },
   get noActivities() {
     return msg('Activities will appear when the first week opens.')
   },
   get upcomingTasks() {
-    return msg('Upcoming assignments')
+    return msg('Upcoming Assignments')
   },
   get noTasks() {
     return msg('No assignments have been released yet.')

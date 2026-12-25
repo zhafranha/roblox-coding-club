@@ -55,6 +55,18 @@ export const detailSchema = z.strictObject({
   resourceIds: distinctIds,
   sections: z.array(z.strictObject({ title, instructions: statements })).optional(),
   assignment: assignmentSchema,
+  session: z
+    .strictObject({
+      title,
+      minutes: z.int().positive(),
+      description: title,
+      objectives: statements,
+      preparation: title,
+      tools: title,
+      agenda: z.array(z.strictObject({ title, description: title })).min(1),
+      nextSteps: title,
+    })
+    .optional(),
 })
 export const resourceSchema = z
   .strictObject({
