@@ -7,7 +7,7 @@ import {
   type Catalog,
 } from '../src/content/schema.ts'
 const prose = new Set(
-  'title message description category objectives requirements instructions criteria challenges label prompt choices steps explanation incorrect hint placeholder responseGuidance behavior reasoning actual flag objects testing mistakes objective'.split(
+  'title message description category objectives requirements instructions criteria challenges label prompt choices steps explanation incorrect hint placeholder responseGuidance behavior reasoning actual flag objects testing mistakes objective preparation tools nextSteps'.split(
     ' ',
   ),
 )

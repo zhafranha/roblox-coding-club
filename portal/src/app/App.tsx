@@ -20,6 +20,7 @@ import mark from '../assets/code.svg'
 import { ui } from './strings'
 import { Home, Schedule, WeekPage, Help } from './Course'
 import { Unavailable } from './shared'
+import { SessionPage } from './Session'
 import { Lesson } from './Lesson'
 import { Assignments, AssignmentPage } from './Assignments'
 import { LibraryPage } from './Resources'
@@ -120,6 +121,7 @@ function Portal() {
             <Route index element={<Home />} />
             <Route path="schedule" element={<Schedule />} />
             <Route path="schedule/:weekId" element={<WeekPage />} />
+            <Route path="schedule/:weekId/weekly-session" element={<SessionPage />} />
             <Route path="schedule/:weekId/:topicId" element={<Lesson />} />
             <Route path="assignments" element={<Assignments />} />
             <Route path="assignments/:assignmentId" element={<AssignmentPage />} />

@@ -104,5 +104,40 @@
         "responseGuidance": "Two results and one improvement."
       }
     ]
+  },
+  "session": {
+    "title": "Building a Smart Training Arena",
+    "minutes": 60,
+    "description": "Can a player train right now, or do they need to recover first? Build a single-player arena together and see how each station responds.",
+    "objectives": [
+      "Trace how a player action triggers a rule, changes a value and gives feedback.",
+      "Use numbers and booleans to decide when a player can train.",
+      "Compare a prediction with what you see in Output."
+    ],
+    "preparation": "Review Week 1 variables, operators and conditions. Bring one question from your exercises or Weekly Mission. You can join even if you are still working on them.",
+    "tools": "To build along, open a Baseplate in Roblox Studio on a computer. Show Explorer, Properties and Output. Without Studio, follow the demo and write down your predictions.",
+    "agenda": [
+      {
+        "title": "Energy recovery",
+        "description": "Predict how much energy a player will have after a visit. What happens near the limit?"
+      },
+      {
+        "title": "Training requirements",
+        "description": "Decide which combinations of energy and permission to test."
+      },
+      {
+        "title": "Interactive training stations",
+        "description": "Use ProximityPrompt to connect player actions to the two stations."
+      },
+      {
+        "title": "Testing and debugging",
+        "description": "Try different starting conditions. If a result surprises you, investigate and test again."
+      },
+      {
+        "title": "Optional extension challenges",
+        "description": "Sketch another station or a harder training level. What would change for the player?"
+      }
+    ],
+    "nextSteps": "Review the Session Key when it opens. Finish any remaining Week 1 exercises and try one arena idea in your Weekly Mission."
   }
 }

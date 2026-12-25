@@ -1,3 +1,6 @@
+import { useState, useRef } from 'react'
+import { SessionCard } from './Session'
+import { activityStatus } from './activityStatus'
 import { msg } from '../i18n/locale'
 import { useCatalog } from '../i18n/catalog'
 import { Link, useParams } from 'react-router'
@@ -14,6 +17,9 @@ import {
   Target,
 } from 'lucide-react'
 import {
+  Button,
+  EmptyState,
+  Tabs,
   Accordion,
   ActionLink,
   Badge,
@@ -81,30 +87,106 @@ function Roadmap({ weeks }: { weeks: Week[] }) {
     </Card>
   )
 }
-function Topics({ week, title }: { week: Week; title: string }) {
-  const { topics } = useCatalog()
+const filters = [
+  { label: 'All', status: null },
+  { label: 'Not Started', status: 'Not started' },
+  { label: 'In Progress', status: 'In progress' },
+  { label: 'Completed', status: 'Complete' },
+] as const
+const filterKey = 'coding-club:roblox-coding-club:weekly-filter'
 
-  const { summary } = useProgress()
+function initialFilter() {
+  try {
+    const stored = localStorage.getItem(filterKey)
+    return Math.max(
+      0,
+      filters.findIndex((f) => f.label === stored),
+    )
+  } catch {
+    return 0
+  }
+}
+
+function Topics({
+  week,
+  title,
+  filterable = false,
+}: {
+  week: Week
+  title: string
+  filterable?: boolean
+}) {
+  const { topics } = useCatalog()
+  const { summary, data } = useProgress()
+  const [active, setActive] = useState(initialFilter)
+  const rows = topics
+    .filter((t) => t.weekId === week.id)
+    .map((t) => {
+      const result = summary.topic(t)
+      const status = activityStatus(t, result.status, data)
+      return { t, status, result }
+    })
+  function select(index: number) {
+    setActive(index)
+    try {
+      localStorage.setItem(filterKey, filters[index]!.label)
+    } catch {
+      /* Preference is optional. */
+    }
+  }
+  function list(items: typeof rows) {
+    return (
+      <Card>
+        {items.length ? (
+          items.map(({ t, result, status }) => (
+            <LessonActivityRow
+              key={t.id}
+              title={t.title}
+              to={lessonPath(t)}
+              icon={BookOpen}
+              status={status}
+              meta={ui.steps(result.done, result.total)}
+            />
+          ))
+        ) : (
+          <EmptyState title={msg('No activities match this filter.')}>
+            <Button
+              variant="quiet"
+              onClick={() => {
+                select(0)
+                tabGroup.current?.querySelector<HTMLButtonElement>('[role=tab]')?.focus()
+              }}
+            >
+              {msg('Show all activities')}
+            </Button>
+          </EmptyState>
+        )}
+      </Card>
+    )
+  }
+  const tabGroup = useRef<HTMLDivElement>(null)
   return (
     <section className="stack">
       <h2>{title}</h2>
-      <Card>
-        {topics
-          .filter((t) => t.weekId === week.id)
-          .map((t) => {
-            const result = summary.topic(t)
-            return (
-              <LessonActivityRow
-                key={t.id}
-                title={t.title}
-                to={lessonPath(t)}
-                icon={BookOpen}
-                status={result.status}
-                meta={ui.steps(result.done, result.total)}
-              />
-            )
-          })}
-      </Card>
+      {filterable ? (
+        <div className="weekly-filters" ref={tabGroup}>
+          <Tabs
+            label={title}
+            selected={active}
+            onSelect={select}
+            items={filters.map(({ label, status }, i) => {
+              const items = status === null ? rows : rows.filter((row) => row.status === status)
+              return {
+                id: label,
+                label: msg(label) + ' (' + items.length + ')',
+                panel: i === active ? list(items) : null,
+              }
+            })}
+          />
+        </div>
+      ) : (
+        list(rows)
+      )}
     </section>
   )
 }
@@ -197,7 +279,7 @@ export function Home() {
         }
       >
         {current ? (
-          <Topics week={current} title={ui.activities} />
+          <Topics filterable week={current} title={ui.activities} />
         ) : (
           <>
             <section className="stack">
@@ -211,6 +293,7 @@ export function Home() {
           </>
         )}
         <TaskRows items={pending} title={ui.upcomingTasks} />
+        {current && <SessionCard week={current} session={detail?.session} />}
       </LessonLayout>
     </>
   )
@@ -272,6 +355,7 @@ export function WeekPage() {
         ))}
         <Topics title={ui.topics} week={w} />
         <TaskRows title={ui.task} items={[d]} />
+        <SessionCard week={w} session={d.session} />
         <Panel title={ui.actions}>
           {topics
             .filter((t) => t.weekId === w.id)

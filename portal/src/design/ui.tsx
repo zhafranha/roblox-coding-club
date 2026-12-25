@@ -216,11 +216,20 @@ export function RadioGroup({
 export function Tabs({
   label,
   items,
+  selected,
+  onSelect,
 }: {
   label: string
-  items: readonly { label: string; panel: ReactNode }[]
+  items: readonly { id?: string; label: string; panel: ReactNode }[]
+  selected?: number
+  onSelect?: (index: number) => void
 }) {
-  const [current, set] = useState(0)
+  const [internal, setInternal] = useState(0)
+  const current = selected ?? internal
+  function set(index: number) {
+    if (selected === undefined) setInternal(index)
+    onSelect?.(index)
+  }
   const base = useId()
   const active = Math.min(current, items.length - 1)
   return (
@@ -228,7 +237,7 @@ export function Tabs({
       <div role="tablist" aria-label={label} className="tabs">
         {items.map((item, i) => (
           <button
-            key={item.label}
+            key={item.id ?? item.label}
             type="button"
             role="tab"
             aria-selected={active === i}
@@ -259,7 +268,7 @@ export function Tabs({
       </div>
       {items.map((item, i) => (
         <div
-          key={item.label}
+          key={item.id ?? item.label}
           role="tabpanel"
           tabIndex={0}
           hidden={active !== i}

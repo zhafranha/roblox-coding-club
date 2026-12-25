@@ -46,6 +46,8 @@ portal/src/app/CourseArt.tsx
 portal/src/app/Lesson.tsx
 portal/src/app/ProgressPage.tsx
 portal/src/app/Resources.tsx
+portal/src/app/Session.tsx
+portal/src/app/activityStatus.ts
 portal/src/app/core.css
 portal/src/app/shared.tsx
 portal/src/app/strings.ts
@@ -98,6 +100,7 @@ portal/tests/browser/core.spec.ts
 portal/tests/browser/design.spec.ts
 portal/tests/browser/foundation.spec.ts
 portal/tests/browser/interaction.spec.ts
+portal/tests/browser/session.spec.ts
 portal/tests/fixture/course.json
 portal/tests/fixture/downloads/sheet.txt
 portal/tests/fixture/id.json
@@ -126,6 +129,7 @@ portal/tests/unit/core.test.ts
 portal/tests/unit/design.test.ts
 portal/tests/unit/learning.test.ts
 portal/tests/unit/locale.test.ts
+portal/tests/unit/session.test.ts
 portal/tests/unit/storage.test.ts
 portal/tools/base.ts
 portal/tools/catalog.ts
